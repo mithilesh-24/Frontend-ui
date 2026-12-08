@@ -1,0 +1,244 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #131313;
+}
+
+/* mobile view off for desktop view */
+.mobile-view {
+    display: none;
+}
+
+/* header section */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.6% 5%;
+}
+
+.logo {
+    color: #E2E2E2;
+    font-family: Archivo Narrow, sans-serif;
+    font-size: 3.5rem;
+}
+
+.header-menu-bar {
+    width: 1.3rem;
+    height: 0.9rem;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.header-container a {
+    font-family: inter;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: #A4C9FF;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+}
+
+/* Main section */
+/* hero section */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 5%;
+    margin-right: 5%;
+    height: 100%;
+}
+
+.person-information {
+    text-align: center;
+    margin-top: 8%;
+    color: white;
+}
+
+.person-information div {
+    font-family: inter, sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.1rem;
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 1.3rem;
+    background-color: #A4C9FF1A;
+    color: #A4C9FF;
+
+}
+
+.person-information h1 {
+    font-size: 6rem;
+    font-family: Archivo Narrow;
+    font-weight: 700;
+    margin-bottom: 3rem;
+}
+
+.person-information hr {
+    margin-top: 2rem;
+    border: none;
+    background-color: #FFFFFF4D;
+    opacity: 80%;
+    height: 0.15rem;
+    width: 3rem;
+    margin: auto;
+}
+
+.person-information p {
+    margin: auto;
+    margin-top: 2rem;
+    font-family: inter , sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    width: 60%;
+    color : #C1C7D3;
+}
+
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 10% 0 10% 0;
+    gap: 1.4rem;
+}
+
+.gallery-card {
+    flex: 0 0 calc((100% - 3rem)/3);
+    position: relative;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 36rem;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-container {
+    position: absolute;
+    z-index: 1;
+    color: aliceblue;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 2rem 2rem;
+}
+
+.gallery-content {
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.arrow {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* partnership section */
+.partners-section {
+    border-top: 0.1rem solid #FFFFFF20;
+    border-bottom: 0.1rem solid #FFFFFF20;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.partners-logos img {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.brands {
+    display: flex;
+    margin: 11% 20%;
+    flex-direction: column;
+    align-items: center;
+    gap: 8rem;
+}
+.brands p {
+    color: #8B919D;
+    font-family: inter, sans-serif;
+    font-weight: 500;
+}
+
+.partners-logos {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.grow-contact {
+    margin: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.grow-contact p {
+    font-family: Archivo Narrow, sans-serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #E2E2E2;
+}
+
+.grow-contact a{
+    color: #A4C9FF;
+    font-family: inter, sans-serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    text-underline-offset: 0.33rem;
+}
+
+/* footer */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10%;
+    gap: 2rem;
+}
+
+.copyright {
+    font-size: 0.75rem;
+    font-family: inter, sans-serif;
+    color: #E2E2E2;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+}
+
+.footer-link-container {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-link {
+    color: #E2E2E2;
+    font-size: 1rem;
+    display: inline-block;
+    padding: 1rem;
+    font-weight: 600;
+    border: 0.1rem solid #FFFFFF20;
+    border-radius: 100%;
+}
+
+.footer-qoute {
+    font-family: inter, sans-serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: #8B919D;
+
+}
