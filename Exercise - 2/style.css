@@ -9,11 +9,6 @@ body {
     background-color: #131313;
 }
 
-/* mobile view off for desktop view */
-.mobile-view {
-    display: none;
-}
-
 /* header section */
 .navbar {
     display: flex;
@@ -26,6 +21,7 @@ body {
     color: #E2E2E2;
     font-family: Archivo Narrow, sans-serif;
     font-size: 3.5rem;
+    font-weight: 600;
 }
 
 .header-menu-bar {
@@ -127,26 +123,6 @@ body {
     display: block;
 }
 
-.gallery-container {
-    position: absolute;
-    z-index: 1;
-    color: aliceblue;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    margin: 2rem 2rem;
-}
-
-.gallery-content {
-    display: flex;
-    justify-content: space-between;
-
-}
-
-.arrow {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
 
 /* partnership section */
 .partners-section {
@@ -182,6 +158,8 @@ body {
 
 .grow-contact {
     margin: 10%;
+}
+.grow-contact-container{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -202,6 +180,7 @@ body {
     font-size: 1.5rem;
     text-underline-offset: 0.33rem;
 }
+
 
 /* footer */
 .footer {
@@ -241,4 +220,214 @@ body {
     font-size: 1.25rem;
     color: #8B919D;
 
+}
+
+/* mobile view off for desktop view */
+.mobile-view {
+    display: none;
+}
+
+/* For tab view */
+@media(max-width:768px) {
+    /* Hero section */
+    .person-information P {
+        width: 80%;
+    }
+    .gallery-card{
+        flex: 0 0 calc((100% - 2rem)/2);
+        position: relative;
+    }
+    .gallery {
+        gap: 2rem;
+    }
+
+    /* Partnership section */
+    .brands {
+        gap: 3rem;
+    }
+    
+    .partners-logos img {
+        width: 5rem;
+        height: 5rem;
+    }
+    .partners-logos {
+        flex-wrap: wrap;
+        gap: 3.5rem;
+    }
+    
+}
+
+/* mobile view */
+@media(max-width:426px){
+    /* change view */
+    .mobile-view {
+        display: block;
+    }
+    .desktop-view {
+        display: none;
+    }
+
+    /* header section*/
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    .navbar {
+        /* background-color: #8B919D; */
+        padding: 8% 5%;
+    }
+
+    .header-container {
+        gap: 1.6rem;
+    }
+
+    .header-container p {
+        font-family: inter, sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        letter-spacing: 0.1rem;
+        color: #C1C7D3;
+    }
+    
+    .person-information {
+        margin: 15% 5%;
+    }
+
+    .person-information div {
+        padding: 0.6rem 1rem;
+        border-radius: 4rem;
+        border: 0.1rem solid #A4C9FF33;
+        font-size: 0.75rem;
+    }
+
+    .person-information h1 {
+       font-weight: 100;
+       font-size: 3.5rem;
+       line-height: 3.8rem;
+       margin-top: 1rem;
+       margin-bottom: 1rem;
+    }
+
+    .person-information hr {
+        display: none;
+    }
+
+    .person-information p {
+        margin: auto;
+        width: 100%;
+        font-size: 1rem;
+        font-weight: 300;
+    }
+
+    .gallery {
+        gap: 1.4rem;
+    }
+
+    .gallery-card {
+        flex: 0 0 100%;
+    }
+    .gallery-card img {
+        height: 30rem;
+    }
+    
+    .gallery-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        position: absolute;
+        z-index: 1;
+        color: aliceblue;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 1.3rem 2.2rem;
+    }
+    
+    
+    .gallery-content {
+        display: flex;
+        justify-content: space-between;  
+    }
+    
+    .gallery-category {
+        color: #A4C9FF;
+        font-size: 0.9rem;
+        font-family: "inter", sans-serif;
+        /* font-weight: 600; */
+    }
+    
+    .gallery-product-name {
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 400;
+        font-size: 1rem;
+    }
+    
+    .arrow {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+    
+    /* partnership section */
+    /* brands */
+    main > hr {
+        margin: 20% 5% 0 5%;
+        width: 3rem;
+        height: 0.1rem;
+        border: none;
+        background-color: #FFFFFF30;
+    }
+
+    .partners-section {
+        border: 0;
+    }
+
+    .brands {
+        margin: 0;
+        margin-top: 3%;
+        align-items: start;
+    }
+    .brands p {
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .partners-logos {
+        justify-content: space-around;
+        gap: 4rem;
+        margin-bottom: 5%;
+    }
+
+    .partners-logos img {
+        width: 8rem;
+        height: 8rem;
+    }
+
+    /* connection section */
+    .grow-contact-container-mobile {
+        margin: 8rem 0rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        text-align: center;
+    }
+
+    .grow-contact-container-mobile p {
+        font-weight: 400;
+    }
+
+    main {
+        border-bottom: 1px solid #FFFFFF10;
+    }
+
+    .footer-contact {
+        display: flex;
+        gap: 2rem;
+        color: #8B919D;
+        font-family: "inter" ,sans-serif;
+        font-weight: 600;        
+    }
+    
+    .footer-qoute {
+        font-size: 1rem;
+    }
 }
