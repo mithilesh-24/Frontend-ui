@@ -205,6 +205,7 @@ body {
 }
 
 .footer-link {
+    width: 3rem;
     color: #E2E2E2;
     font-size: 1rem;
     display: inline-block;
@@ -405,14 +406,19 @@ body {
     /* connection section */
     .grow-contact-container-mobile {
         margin: 8rem 0rem;
+        width: 100%;
         display: flex;
         flex-direction: column;
         gap: 2.5rem;
+        align-items: center;
+    }
+    .grow-contact-container-mobile a {
         text-align: center;
     }
 
     .grow-contact-container-mobile p {
         font-weight: 400;
+        text-align: center;
     }
 
     main {

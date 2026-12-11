@@ -1,0 +1,225 @@
+* {
+    box-sizing: border-box;
+    font-family: "Gentium Plus", "Gentium Book Plus", Georgia, serif;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #dedcdc;
+}
+
+.header-section{
+    height: 6.2rem;
+    background-color: #263370;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    padding: 0 2%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    
+}
+
+.navbar div {
+    display: flex;
+    gap: 2.5rem;
+    font-size: 1.5rem;
+}
+
+
+.page {
+    display: none;
+}
+
+.page.active {
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5rem;
+}
+
+.shapes-container {
+    display: flex;
+    gap: 6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.square {
+    width: 12rem;
+    height: 12rem;
+    background-color: #054e56;
+}
+
+.circle {
+    width: 12rem;
+    height: 12rem;
+    background-color: #1b7c5d;
+    border-radius: 100%;
+}
+
+.triangle {
+    width: 12rem;
+    height: 12rem;
+
+    clip-path: polygon(
+        50% 0,
+        0 100%,
+        100% 100%
+    );
+    background-color: #cf40c3;
+}
+
+.shape {
+    position: relative;
+}
+
+.shape:hover {
+    cursor: pointer;
+}
+
+.shape.selected::after {
+    content: "\2713";
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    color: #ffffff;
+    font-size: 5rem;
+}
+
+.selected.circle {
+    background-color: #2d8569;
+}
+
+.selected.triangle {
+    background-color: #cf40c3;
+}
+
+.selected.triangle::after{
+    top: 60%;
+}
+
+.selected.square {
+    background-color: #1b5d64;
+}
+
+
+.section-heading {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.next {
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 1rem 7rem;
+    background-color: transparent;
+    border: 0.3rem solid #000000;
+}
+
+.next:hover {
+    cursor: pointer;
+    background-color: #e8e8e8;
+}
+
+/* Input page */
+.input-box{
+    width: 45rem;
+    height: 8rem;
+    padding: 2rem 3rem;
+    font-size: 2rem;
+    background-color: transparent;
+    border: 0.5rem solid black;
+}
+
+.button-container {
+    display: flex;
+    gap: 2rem;
+}
+
+.input-page-button {
+    font-size: 2rem;
+    width: 20rem;
+    height: 5rem;
+    border: 0.2rem solid #000000;
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.input-page-button:hover {
+    background-color: #e8e8e8;
+    cursor: pointer;
+}
+
+/* result page */
+.result-page-shape-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+.result-page-shape-container p {
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+#result-table {
+    margin: 0 2%;
+    width: 50%;
+    border-collapse: separate;
+    border-spacing: 0 1rem;
+    table-layout: fixed;
+    font-weight: 600;
+    font-size: 2rem;
+    color: white;
+}
+
+#result-table td {
+    padding: 0.2rem 1rem;
+}
+
+#result-table td:nth-child(1) {
+    width: 25%;
+    background-color: #0c62d6;
+    text-overflow: clip;
+}
+#result-table td:nth-child(2) {
+    width: 25%;
+    background-color: #455d7e;
+}
+#result-table td:nth-child(3) {
+    width: 50%;
+    background-color: #3188ff;
+}
+
+#result-page.page.active {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.start-again {
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 1rem 7rem;
+    background-color: transparent;
+    border: 0.2rem solid #000000;
+}
+
+.start-again:hover{
+    cursor: pointer;
+    background-color: #e8e8e8;
+}

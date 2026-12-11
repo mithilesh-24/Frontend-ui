@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Play and Learn</title>
+        <meta name = "viewport" content="width=device-width, initial-scale = 1.0">
+        <meta name= "description" content="To play and learn shapes">
+
+        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&family=Gentium+Plus:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="header-section">
+            <nav class="navbar">
+                <h1>Play & Learn</h1>
+                <div>
+                    <i class="fa-solid fa-volume-high"></i>
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <section id="landing-page" class="page active">
+                <h2 class="section-heading">1. Choose the Shape</h2>
+                <div class="shapes-container" id="shape-container"></div>
+                <button class="next" id="next">Next</button>
+            </section>
+
+            <section id="input-page" class="page">
+                <h2 class="section-heading" id="input-heading"></h2>
+                <input type="number" placeholder="Enter number" id="input" class="input-box">
+                <div class="button-container">
+                    <button class="input-page-button" id="back">Back</button>
+                    <button class="input-page-button" id="calculate">Calculate</button>
+                </div>
+            </section>
+
+            <section id="result-page" class="page">
+                <div class="result-page-shape-container">
+                    <div id="result-shape"></div>
+                    <p id="result-shape-name"></p>
+                </div>
+                <table id="result-table"></table>
+                <button id="start-again" class="start-again">Start Again</button>
+            </section>
+        </main>
+    </body>
+</html>
