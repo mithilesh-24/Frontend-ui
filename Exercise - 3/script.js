@@ -81,8 +81,8 @@ function toogleShape(currentShape) {
 }
 
 //reset all values
-function resetAllValue(){
-    selectedShape = null;
+function resetAllValue(currentSelectedShape){
+    selectedShape = currentSelectedShape;
     toogleShape(selectedShape);
     inputBox.value = "";
 }
@@ -91,6 +91,7 @@ function resetAllValue(){
 function renderResultPage(inputValue){
     let currentShape = shapes.find(e => e.name === selectedShape);
 
+    resultPageShape.removeAttribute("class");
     resultPageShape.classList.add(currentShape.name);
     resultPageName.innerText = currentShape.type;
     
@@ -150,7 +151,7 @@ nextButton.addEventListener('click',() => {
 //back to landing page
 backButton.addEventListener('click',() => {
     togglePage(landingPage,inputPage);
-    resetAllValue();
+    resetAllValue(selectedShape);
 });
 
 
@@ -181,6 +182,6 @@ calculateButton.addEventListener('click',() => {
 
 //Moving to landing page and reseting values
 startAgainButton.addEventListener('click',() => {
-    resetAllValue();
+    resetAllValue(null);
     togglePage(landingPage,resultPage);
 });
