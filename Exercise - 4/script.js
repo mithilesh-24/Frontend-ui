@@ -15,7 +15,7 @@ const userRequest = $.ajax({
 //fetching the book description
 const bookRequest = $.ajax({
     type: "GET",
-    url: "https://www.myjsons.com/v/64c25472",
+    url: "https://www.myjsons.com/v/64c25472"
 });
 
 //fetching the book comment
@@ -69,8 +69,8 @@ function renderCommentDetails(commentData) {
                 <img src = "${element.profileUrl}" alt = "${element.name} profile logo">
 
                 <div class = "comment-content">
-                    <p>${element.name}</p>
-                    <p>${element.comment}</p>
+                    <p class ="comment-content-username">${element.name}</p>
+                    <p class = "comment-content-description">${element.comment}</p>
                 </div>
             </article>
         `);
