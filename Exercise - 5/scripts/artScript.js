@@ -6,7 +6,9 @@ import {
     toggleSelectedButton,
     colorsProperties,
     resetSidebar,
-    key
+    key,
+    alertContainerCloseFunction,
+    handleColor
 } from './common.js';
 //DOM REFERENCE
 
@@ -42,31 +44,16 @@ const color = $('.color');
 const articleHeading = $('.article-heading');
 const articleDate = $('.article-date');
 const articleContentContainer = $('.article-content-container');
-const articleSectionContent = $('.article-content');
+const articleSectionContent = $('.article-text');
 
 const deleteAll = "delete";
 const leaveSidebar = "leaveSidebar";
 
 const selectedArticle = JSON.parse(localStorage.getItem(selectedKey));
 
-// Display the selected art
-display();
+// run all inilization
+run();
 
-// make body visible
-displayBody();
-
-// Add color dynamically in sidebar section
-$.each(colorsProperties, (index,element) => { 
-    const colorButton = $(`<button>`);
-    colorButton.addClass("color");
-    
-    colorButton.attr("type", "button");
-    colorButton.attr("id", element.colorName);
-    colorButton.css("background-color", element.backgroundColor);
-    colorButton.css("aria-label", element.colorName);
-
-    colorContainer.append(colorButton);
-});
 
 // Event Listner
 editButton.click(() => {
@@ -74,14 +61,6 @@ editButton.click(() => {
     setContent();
 });
 
-// Handle color selection using event delegation
-colorContainer.on('click','.color',(event) => {
-    const currentButton = event.target;
-
-    if(selectedColorButton === currentButton.id) selectedColorButton = null;
-    else selectedColorButton = currentButton.id;
-    toggleSelectedButton(selectedColorButton,colorsProperties);
-});
 
 // Handle closing of sidebar using close button
 sideBarCloseButton.click(() => {
@@ -139,16 +118,7 @@ alertContainer.on('click',"#"+leaveSidebar, () => {
     );
 });
 
-// Handle close of alert message
-alertContainerClose.click(() => {
-    resetAlert(
-        alertContainerHeaderTitle,
-        alertContainerContent,
-        alertContainerConfirmButton,
-        alertContainer,
-        blackScreen
-    );
-});
+
 
 // Hndle editing of article
 editArticle.click((event) => {
@@ -171,6 +141,7 @@ editArticle.click((event) => {
     selectedArticle.articleTitle = title;
     selectedArticle.articleImage = imgUrl;
     selectedArticle.articleContent = content;
+    selectedArticle.color = selectedColorButton
 
     display();
     closeSidebar(sideBar,blackScreen);
@@ -192,10 +163,15 @@ deleteButton.click(() => {
 
 // Functions
 function display() {
-    color.css('background-color',selectedArticle.color);
+    const match = colorsProperties.find((e) => e.colorName === selectedArticle.color);
+    if (match) color.css('background-color', match.backgroundColor);
+
     articleHeading.text(selectedArticle.articleTitle);
     articleDate.text(selectedArticle.articleDate);
     articleSectionContent.text(selectedArticle.articleContent);
+
+    // remove img if available
+    articleContentContainer.find('.article-content-container-image').remove();
 
     //check if image exist
     if(selectedArticle.articleImage !== ""){
@@ -213,7 +189,7 @@ function display() {
 function setContent() {
     articleTitle.val(selectedArticle.articleTitle);
     articleImage.val(selectedArticle.articleImage);
-    articleContent.text(selectedArticle.articleContent);
+    articleContent.val(selectedArticle.articleContent);
 
     selectedColorButton = selectedArticle.color;
     toggleSelectedButton(selectedColorButton,colorsProperties);
@@ -248,4 +224,24 @@ function updateArticleList(selectedArticle){
 
     newList.unshift(selectedArticle);
     localStorage.setItem(key,JSON.stringify(newList));
+}
+
+
+// Inilize script
+function run() {
+    // Display the selected art
+    display();
+
+    // make body visible
+    displayBody();
+
+    // Redirect to index if there is not selectedArt
+    if (!selectedArticle) window.location.replace("index.html");
+
+    // Close the alert message
+    alertContainerCloseFunction(alertContainerClose);
+
+    // handle adding the colorContainer
+    handleColor(colorContainer,selectedColorButton,colorsProperties);
+
 }

@@ -6,7 +6,9 @@ import {
     toggleSelectedButton,
     colorsProperties,
     resetSidebar,
-    key
+    key,
+    alertContainerCloseFunction,
+    handleColor
 } from './common.js';
 
 
@@ -59,19 +61,6 @@ let currentCardsCount = 0;
 // All article from local storage
 display();
 
-// Add color dynamically in sidebar section
-$.each(colorsProperties, (index,element) => { 
-    const colorButton = $(`<button>`);
-    colorButton.addClass("color");
-    
-    colorButton.attr("type", "button");
-    colorButton.attr("id", element.colorName);
-    colorButton.css("background-color", element.backgroundColor);
-    colorButton.css("aria-label", element.colorName);
-
-    colorContainer.append(colorButton);
-});
-
 // Event listner
 // handle opening of sidebar section
 newButton.click(() => {
@@ -89,15 +78,6 @@ blackScreen.click(() => {
     if(blackScreen.hasClass("article") && !blackScreen.hasClass("alert") && containsContent()){
         closeSidebar(sideBar,blackScreen);
     }
-});
-
-// Handle color selection using event delegation
-colorContainer.on('click','.color',(event) => {
-    const currentButton = event.target;
-
-    if(selectedColorButton === currentButton.id) selectedColorButton = null;
-    else selectedColorButton = currentButton.id;
-    toggleSelectedButton(selectedColorButton,colorsProperties);
 });
 
 // Handle adding article to the storage and display it
@@ -141,6 +121,7 @@ addArticle.click((event) => {
     
     if(currentCardsCount === displayCardLimit && currentCardsCount !== 0) {
         articleContainer.children().last().remove();
+        articleContainer.prepend(articleElement);
         loadButton.show();
     }
     else if(currentCardsCount === 0) {
@@ -241,17 +222,6 @@ alertContainer.on('click',"#"+leaveSidebar, () => {
     );
 });
 
-// Handle close of alert message
-alertContainerClose.click(() => {
-    resetAlert(
-        alertContainerHeaderTitle,
-        alertContainerContent,
-        alertContainerConfirmButton,
-        alertContainer,
-        blackScreen
-    );
-});
-
 // Handle the loading of additional cards
 loadButton.click(() => {
     insertCards();
@@ -327,6 +297,13 @@ function display() {
     
         insertCards();
     }
+
+    // Close the alert message
+    alertContainerCloseFunction(alertContainerClose);
+
+    // handle adding the colorContainer
+    handleColor(colorContainer,selectedColorButton,colorsProperties);
+
     $('body').css("visibility", "visible");
 }
 
