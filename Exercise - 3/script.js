@@ -123,7 +123,7 @@ shapes.forEach((element) => {
     //adding an Id to the element
     shape.id = element.name;
 
-    //add event lisiner for the shapes
+    //add event listener for the shapes
     shape.addEventListener('click', (event) => {
         selectedShape = event.currentTarget.id;
         toogleShape(selectedShape);

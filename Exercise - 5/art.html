@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name = "viewport" content="width=device-width, initial-scale = 1.0">
+        <meta name= "description" content="Create Your Favorites Vlog">
+
+        <!-- Stylesheet -->
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="artStyle.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+        <!-- Google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+        <!-- scripts -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script type="module" src="scripts/artScript.js"></script>
+
+        <title>Creative Favorites - Art</title>
+    </head>
+    <body>
+        <!-- Start of header section -->
+         <header>
+            <nav>
+                <h1>Creative Favorites</h1>
+                <div class="navbar-buttons">
+                    <button class="delete-button">DELETE</button>
+                    <button class="new-button">EDIT</button>
+                </div>
+            </nav>
+        </header>
+        <!-- end of header section -->
+
+        <!-- Start of Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2 class="sidebar-header-title">NEW ART</h2>
+                <button aria-label="Close sidebar" class="sidebar-header-close-button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form class="sidebar-container">
+                <div class="sidebar-content">
+                    <input type="text" class="article-title" placeholder="Article Title" required>
+                    <input type="text" class="article-img" placeholder="Add Image URL">
+                    <textarea class="article-content" placeholder="Add Content Here" required></textarea>
+                </div>
+                <div class="sidebar-bottom">
+                    <div class="color-container"></div>
+                    <button type="submit" class="add-article" type="button">EDIT</button>
+                </div>
+            </form>
+
+        </aside>
+        <!-- End of sidebar -->
+
+        <!-- Black screen overlay -->
+        <div class="backscreen-overlay"></div>
+
+
+        <main>
+            <article class="article-section">
+                <div class="color"></div>
+                <div class="article">
+                    <h2 class="article-heading"></h2>
+                    <p class="article-date"></p>
+                </div>
+                <div class="article-content-container">
+                    <p class="article-content"></p>
+                </div>
+            </article>
+        </main>
+        <!-- Start of Alert Section -->
+        <section class="alert-container">
+            <div class="alert-container-header">
+                <p class="alert-container-header-title">CONFIRM DELETE</p>
+                <button class="alert-container-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="alert-container-content">Are you sure want to delete</p>
+            <button class="alert-container-confirm-button">DELETE</button>
+        </section>
+        <!-- End of Alert Section -->
+    </body>
+</html>
