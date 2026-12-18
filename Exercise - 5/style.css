@@ -16,6 +16,7 @@ header {
     background-color: #5C5E46;
     display: flex;
     align-items: center;
+    position: relative;
 }
 
 nav {
@@ -29,6 +30,13 @@ nav {
 nav h1 {
     font-size: clamp(0.5rem,3vh,1.5rem);
     font-weight: 400;
+}
+
+.menubar{
+    display: none;
+    font-size: 2rem;
+    border: none;
+    background-color: transparent;
 }
 
 .navbar-buttons {
@@ -178,6 +186,7 @@ input::placeholder,textarea::placeholder {
     width: 50%;
     justify-content: space-between;
     align-items: center;
+    gap: 0.3rem;
 }
 
 .color {
@@ -398,4 +407,64 @@ input::placeholder,textarea::placeholder {
     justify-content: center;
     flex-direction: column;
     gap: 1rem;
+}
+
+@media(max-width:768px){
+    .article-section {
+        margin: 2rem 2%;
+    }
+}
+
+@media(max-width:426px){
+    .article-container {
+        padding-left: 0;
+        justify-content: center;
+    }
+
+    .sidebar{
+        width: 100%;
+    }
+    
+    .menubar {
+        display: flex;
+    }
+
+    .navbar-buttons {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 10rem;
+        background-color: #5c5e46;
+        border-right: 0;
+    }
+
+    .navbar-buttons.active {
+        display: flex;
+    }
+
+    .navbar-buttons button {
+        width: 100%;
+        border-radius: 0;
+        border: 0.1rem solid #424333;
+    }
+
+    .delete-button {
+        background-color: transparent;
+        display: none;
+    }
+
+    .delete-button:hover {
+        background-color: #89897f;
+    }
+
+    .new-button {
+        background-color: transparent;
+    }
+
+    .new-button:hover {
+        background-color: #89897f;
+    }
 }

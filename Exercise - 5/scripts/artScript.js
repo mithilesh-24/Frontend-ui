@@ -6,9 +6,7 @@ import {
     toggleSelectedButton,
     colorsProperties,
     resetSidebar,
-    key,
-    alertContainerCloseFunction,
-    handleColor
+    key
 } from './common.js';
 //DOM REFERENCE
 
@@ -24,6 +22,8 @@ const sideBarCloseButton = $('.sidebar-header-close-button');
 const colorContainer = $('.color-container');
 const blackScreen = $('.backscreen-overlay');
 const editArticle = $('.add-article');
+const menubar = $('.menubar');
+const navbarButton = $('.navbar-buttons');
 
 let selectedColorButton = null;
 
@@ -40,7 +40,7 @@ const alertContainerContent = $('.alert-container-content');
 const alertContainerConfirmButton = $('.alert-container-confirm-button');
 
 // article section variables
-const color = $('.color');
+const color = $('.article-section-color');
 const articleHeading = $('.article-heading');
 const articleDate = $('.article-date');
 const articleContentContainer = $('.article-content-container');
@@ -51,16 +51,32 @@ const leaveSidebar = "leaveSidebar";
 
 const selectedArticle = JSON.parse(localStorage.getItem(selectedKey));
 
-// run all inilization
+// run all initialization
 run();
 
+
+// Handle color selection using event delegation
+    colorContainer.on('click','.color',(event) => {
+        const currentButton = event.target;
+    
+        if(selectedColorButton === currentButton.id) selectedColorButton = null;
+        else selectedColorButton = currentButton.id;
+        toggleSelectedButton(selectedColorButton,colorsProperties);
+
+        console.log(selectedColorButton);
+    });
 
 // Event Listner
 editButton.click(() => {
     openSidebar(sideBar,blackScreen);
     setContent();
+    navbarButton.removeClass("active");
 });
 
+// Handle opening of menubar
+menubar.click(() => {
+    navbarButton.toggleClass("active");
+});
 
 // Handle closing of sidebar using close button
 sideBarCloseButton.click(() => {
@@ -120,7 +136,7 @@ alertContainer.on('click',"#"+leaveSidebar, () => {
 
 
 
-// Hndle editing of article
+// Handle editing of article
 editArticle.click((event) => {
     event.preventDefault();
 
@@ -147,7 +163,7 @@ editArticle.click((event) => {
     closeSidebar(sideBar,blackScreen);
 
     updateArticleList(selectedArticle);
-})
+});
 
 // Handle deletion of article card
 deleteButton.click(() => {
@@ -159,7 +175,18 @@ deleteButton.click(() => {
             "DELETE",
             deleteAll
         );
-})
+});
+
+// Handle close of alert message
+alertContainerClose.click(() => {
+    resetAlert(
+        alertContainerHeaderTitle,
+        alertContainerContent,
+        alertContainerConfirmButton,
+        alertContainer,
+        blackScreen
+    );
+});
 
 // Functions
 function display() {
@@ -227,7 +254,7 @@ function updateArticleList(selectedArticle){
 }
 
 
-// Inilize script
+// Initialize script
 function run() {
     // Display the selected art
     display();
@@ -238,10 +265,16 @@ function run() {
     // Redirect to index if there is not selectedArt
     if (!selectedArticle) window.location.replace("index.html");
 
-    // Close the alert message
-    alertContainerCloseFunction(alertContainerClose);
-
-    // handle adding the colorContainer
-    handleColor(colorContainer,selectedColorButton,colorsProperties);
+    $.each(colorsProperties, (index,element) => { 
+        const colorButton = $(`<button>`);
+        colorButton.addClass("color");
+        
+        colorButton.attr("type", "button");
+        colorButton.attr("id", element.colorName);
+        colorButton.css("background-color", element.backgroundColor);
+        colorButton.attr("aria-label", element.colorName);
+    
+        colorContainer.append(colorButton);
+    });
 
 }

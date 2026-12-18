@@ -6,9 +6,7 @@ import {
     toggleSelectedButton,
     colorsProperties,
     resetSidebar,
-    key,
-    alertContainerCloseFunction,
-    handleColor
+    key
 } from './common.js';
 
 
@@ -16,6 +14,8 @@ import {
 // Header section
 const deleteButton = $('.delete-button');
 const newButton = $('.new-button');
+const navbarButton = $('.navbar-buttons');
+const menubar = $('.menubar');
 
 // Sidebar section
 const sideBar = $('.sidebar');
@@ -65,7 +65,19 @@ display();
 // handle opening of sidebar section
 newButton.click(() => {
     openSidebar(sideBar,blackScreen);
+    navbarButton.removeClass("active");
 });
+
+// Handle color selection using event delegation
+    colorContainer.on('click','.color',(event) => {
+        const currentButton = event.target;
+    
+        if(selectedColorButton === currentButton.id) selectedColorButton = null;
+        else selectedColorButton = currentButton.id;
+        toggleSelectedButton(selectedColorButton,colorsProperties);
+
+        console.log(selectedColorButton);
+    });
 
 // Handle closing of sidebar using close button
 sideBarCloseButton.click(() => {
@@ -88,6 +100,7 @@ addArticle.click((event) => {
     const imageUrl = articleImage.val() || "";
     const content = articleContent.val() || "";
 
+    console.log(selectedColorButton);
     // If the color is not selected
     if(selectedColorButton == null){
         alert("Select color for Adding new Article");
@@ -160,11 +173,7 @@ articleContainer.on('click',".article-card-link", (event) => {
     const currentTarget = $(event.currentTarget);
     
     const currentElementId = currentTarget.closest('.article-card-link').attr("id");
-
-
-    console.log(currentElementId);
-
-    
+  
     const selectedArt = articleList.find((e) => e.articleId === currentElementId);
     
     console.log(selectedArt);
@@ -174,6 +183,7 @@ articleContainer.on('click',".article-card-link", (event) => {
 
 //Delete all the article
 deleteButton.click(() => {
+    navbarButton.removeClass(".active");
     displayAlert(
         alertContainerHeaderTitle,alertContainerContent,alertContainerConfirmButton,alertContainer,
         "CONFIRM DELETE",
@@ -183,6 +193,7 @@ deleteButton.click(() => {
     );
 
     blackScreen.addClass("alert");
+    navbarButton.removeClass("active");
 });
 
 // Handle delete all art using id
@@ -225,7 +236,23 @@ alertContainer.on('click',"#"+leaveSidebar, () => {
 // Handle the loading of additional cards
 loadButton.click(() => {
     insertCards();
-})
+});
+
+// Handle opening of menubar
+menubar.click(() => {
+    navbarButton.toggleClass("active");
+});
+
+// Handle close of alert message
+alertContainerClose.click(() => {
+    resetAlert(
+        alertContainerHeaderTitle,
+        alertContainerContent,
+        alertContainerConfirmButton,
+        alertContainer,
+        blackScreen
+    );
+});
 
 
 // Functions
@@ -298,11 +325,19 @@ function display() {
         insertCards();
     }
 
-    // Close the alert message
-    alertContainerCloseFunction(alertContainerClose);
+    // Handle adding of each color to container
+    $.each(colorsProperties, (index,element) => { 
+            const colorButton = $(`<button>`);
+            colorButton.addClass("color");
+            
+            colorButton.attr("type", "button");
+            colorButton.attr("id", element.colorName);
+            colorButton.css("background-color", element.backgroundColor);
+            colorButton.attr("aria-label", element.colorName);
+        
+            colorContainer.append(colorButton);
+        });
 
-    // handle adding the colorContainer
-    handleColor(colorContainer,selectedColorButton,colorsProperties);
 
     $('body').css("visibility", "visible");
 }
