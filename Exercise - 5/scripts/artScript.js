@@ -259,6 +259,8 @@ function run() {
     // Display the selected art
     display();
 
+    updateArticleList(selectedArticle);
+
     // make body visible
     displayBody();
 
